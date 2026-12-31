@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040711" />
+
+    <!-- SEO -->
+    <title>Ankuj Matre — MERN Stack Developer</title>
+    <meta
+      name="description"
+      content="Ankuj Matre is a Computer Science graduate and MERN Stack Developer from Bhopal, MP crafting fast, scalable full-stack and AI web applications."
+    />
+    <meta
+      name="keywords"
+      content="Ankuj Matre, MERN Stack Developer, Full-Stack Developer, React, Node.js, Express, MongoDB, Portfolio, Bhopal"
+    />
+    <meta name="author" content="Ankuj Matre" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ankuj Matre — MERN Stack Developer" />
+    <meta
+      property="og:description"
+      content="Computer Science graduate &amp; MERN Stack Developer crafting fast, scalable full-stack and AI web applications."
+    />
+    <meta property="og:image" content="/ankuj_cutout.webp" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ankuj Matre — MERN Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Computer Science graduate &amp; MERN Stack Developer crafting fast, scalable full-stack and AI web applications."
+    />
+    <meta name="twitter:image" content="/ankuj_cutout.webp" />
+
+    <!-- Favicon (AM monogram matching Navbar & Footer) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23040711' stroke='%232dd4bf' stroke-width='6'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='42' font-family='sans-serif' font-weight='900' fill='%232dd4bf'>AM</text></svg>"
+    />
+
+    <!-- Hero Portrait Preload (matches HeroSection.jsx exact URL — zero duplicate fetch) -->
+    <link rel="preload" as="image" href="/ankuj_cutout.webp" type="image/webp" />
+
+    <!-- Google Fonts (Single deduplicated request — unused Caveat & unused Plus Jakarta Sans weights removed) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent FOUC & always start refresh at Home (top) -->
+    <style>html,body{background:#040711; scroll-behavior: smooth;}</style>
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

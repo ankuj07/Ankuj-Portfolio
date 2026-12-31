@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+dist/
+dist-ssr/
+build/
+.vite/
+
+# Env (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+
+# Testing
+coverage/
+
+# Unused backend (do not include in frontend deployment repo)
+server/
+
+# Local asset backups (kept on disk, excluded from Git)
+legacy_png_backups/
+legacy_hoodie_backups/
+
+# Internal/outdated local handover notes (contains local path & pre-audit notes)
+PROJECT_HANDOVER.md
