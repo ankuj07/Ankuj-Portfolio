@@ -106,7 +106,7 @@ export default function HeroSection({ revealReady = true }) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-screen bg-[#0A0F1F] overflow-x-clip flex flex-col justify-between"
+      className="relative w-full min-h-screen bg-[#0A0F1F] overflow-x-clip flex flex-col lg:justify-between"
     >
       {/* Faint Architectural Blueprint Grid Texture */}
       <div
@@ -188,65 +188,8 @@ export default function HeroSection({ revealReady = true }) {
         </div>
       )}
 
-      {/* CENTER BACKGROUND LAYER (z-10): Separate scroll wrapper & mouse wrapper — NO conflicting animate.y! */}
-      <motion.div
-        aria-hidden="true"
-        style={
-          prefersReduced
-            ? undefined
-            : { y: textParallaxY, scale: textParallaxScale }
-        }
-        className="pointer-events-none select-none absolute inset-x-0 top-[224px] sm:top-[228px] lg:top-[calc(15vh+min(16.7vh,165px))] flex items-center justify-center z-10 px-2 will-change-transform"
-      >
-        <motion.div
-          style={prefersReduced ? undefined : { x: wordMouseX, y: wordMouseY }}
-          initial={prefersReduced ? false : { opacity: 0, scale: 1.07 }}
-          animate={canShow ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.07 }}
-          transition={{ duration: prefersReduced ? 0 : 1.25, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full text-center will-change-transform"
-        >
-          <h1
-            className="font-oswald uppercase leading-[0.84] tracking-[0.06em] metallic-hero-word inline-block w-full m-0"
-            style={{ fontSize: 'clamp(5.4rem, 20.5vw, 21rem)' }}
-          >
-            ANKUJ
-          </h1>
-        </motion.div>
-      </motion.div>
-
-      {/* CENTER FOREGROUND LAYER (z-20): Scroll wrapper -> Mouse wrapper -> Static <img> (ZERO jitter/lag!) */}
-      <motion.div
-        style={prefersReduced ? undefined : { y: photoParallaxY }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-[15vh] z-20 flex items-end justify-center will-change-transform"
-      >
-        <motion.div
-          style={prefersReduced ? undefined : { x: photoMouseX, y: photoMouseY }}
-          initial={prefersReduced ? false : { opacity: 0, y: 44, scale: 0.97 }}
-          animate={canShow ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 44, scale: 0.97 }}
-          transition={{ duration: prefersReduced ? 0 : 1.15, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-end justify-center will-change-transform"
-        >
-          <img
-            src="/ankuj_cutout.webp"
-            alt="Ankuj Matre"
-            width={681}
-            height={1024}
-            draggable={false}
-            fetchPriority="high"
-            style={{
-              WebkitMaskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
-              maskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
-            }}
-            className="h-[64vh] sm:h-[76vh] lg:h-[85vh] max-h-[840px] w-auto object-contain object-bottom select-none"
-          />
-        </motion.div>
-      </motion.div>
-
-      {/* Smooth Bottom Navy Fade Seam (stronger on mobile for crisp contrast over suit/collar) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[360px] sm:h-28 bg-gradient-to-t from-[#0A0F1F] via-[#0A0F1F]/[0.82] sm:via-[#0A0F1F]/65 to-transparent z-20"
-      />
+      {/* CENTER BACKGROUND/FOREGROUND — unified flow stage on <lg (fixes detached portrait & huge gap), lg:contents dissolves wrapper for pixel-identical desktop */}
+      <div className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0F1F] via-[#0A0F1F]/65 to-transparent z-20" aria-hidden="true" />
       {/* Extra seam anchored right under desktop cutout bottom edge when terminal expands hero height */}
       <div
         aria-hidden="true"
@@ -254,7 +197,7 @@ export default function HeroSection({ revealReady = true }) {
       />
 
       {/* TOP ROW (z-30): HI, -> I'M -> ANKUJ locked with EQUAL visual ink spacing (no phase drift!) */}
-      <div className="relative z-30 w-full max-w-[1680px] mx-auto px-4 sm:px-10 lg:px-14 pt-24 sm:pt-[94px] flex items-start justify-between gap-2 sm:gap-4">
+      <div className="relative z-30 w-full max-w-[1680px] mx-auto px-4 sm:px-10 lg:px-14 pt-[76px] sm:pt-[94px] flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-4">
         <motion.div
           style={prefersReduced ? undefined : { x: greetingMouseX, y: greetingMouseY }}
           className="will-change-transform"
@@ -263,13 +206,13 @@ export default function HeroSection({ revealReady = true }) {
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             animate={canShow ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: prefersReduced ? 0 : 0.95, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="select-none flex flex-col items-start gap-2"
+            className="select-none flex flex-col items-start gap-1 sm:gap-2"
           >
             <motion.span
               initial={prefersReduced ? false : { opacity: 0, x: -30 }}
               animate={canShow ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: prefersReduced ? 0 : 0.85, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
-              className="font-oswald uppercase text-[64px] sm:text-[84px] lg:text-[106px] leading-[0.86] tracking-[0.02em] metallic-shimmer"
+              className="font-oswald uppercase text-[48px] min-[360px]:text-[56px] sm:text-[84px] lg:text-[106px] leading-[0.86] tracking-[0.02em] metallic-shimmer"
             >
               HI,
             </motion.span>
@@ -277,7 +220,7 @@ export default function HeroSection({ revealReady = true }) {
               initial={prefersReduced ? false : { opacity: 0, x: -30 }}
               animate={canShow ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: prefersReduced ? 0 : 0.85, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              className="font-oswald uppercase text-[48px] sm:text-[62px] lg:text-[82px] leading-[0.86] tracking-[0.02em] metallic-shimmer pl-16 sm:pl-24 lg:pl-[108px]"
+              className="font-oswald uppercase text-[36px] min-[360px]:text-[42px] sm:text-[62px] lg:text-[82px] leading-[0.86] tracking-[0.02em] metallic-shimmer pl-12 min-[360px]:pl-14 sm:pl-24 lg:pl-[108px]"
             >
               I&apos;M
             </motion.span>
@@ -302,7 +245,7 @@ export default function HeroSection({ revealReady = true }) {
                   y: { duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.3 },
                 }
           }
-          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/[0.05] backdrop-blur-xl border border-[#2DD4BF]/25 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-12px_rgba(45,212,191,0.5)] shrink-0 mt-1"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/[0.05] backdrop-blur-xl border border-[#2DD4BF]/25 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-12px_rgba(45,212,191,0.5)] shrink-0 mt-1"
         >
           <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
             {!prefersReduced && (
@@ -310,14 +253,68 @@ export default function HeroSection({ revealReady = true }) {
             )}
             <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#2DD4BF] shadow-[0_0_10px_#2DD4BF]" />
           </span>
-          <span className="text-[10px] sm:text-xs font-semibold tracking-wide text-slate-200 whitespace-nowrap">
+          <span className="text-[9.5px] min-[360px]:text-[10px] sm:text-xs font-semibold tracking-wide text-slate-200 whitespace-nowrap">
             Open to SDE / MERN Roles
           </span>
         </motion.div>
       </div>
 
-      {/* BOTTOM ROW (z-30): Terminal positioned lower so it clears ANKUJ's "J" completely & grows DOWNWARD */}
-      <div className="relative z-30 w-full max-w-[1680px] mx-auto px-4 sm:px-10 lg:px-14 mt-auto pt-[268px] sm:pt-[245px] lg:pt-[235px] pb-5 sm:pb-4 flex flex-col sm:flex-row items-start justify-between gap-5 sm:gap-6">
+      {/* CENTERPIECE STAGE: flow-locked ANKUJ + portrait on mobile & tablet (<lg), dissolves via lg:contents on desktop */}
+      <div className="relative w-full h-[245px] min-[360px]:h-[275px] min-[375px]:h-[290px] min-[390px]:h-[315px] min-[425px]:h-[375px] sm:h-[500px] md:h-[540px] -mt-2 sm:-mt-8 lg:mt-0 lg:h-auto lg:contents flex items-end justify-center overflow-hidden lg:overflow-visible">
+        {/* CENTER BACKGROUND LAYER (z-10): Separate scroll wrapper & mouse wrapper — NO conflicting animate.y! */}
+        <motion.div
+          aria-hidden="true"
+          style={
+            prefersReduced
+              ? undefined
+              : { y: textParallaxY, scale: textParallaxScale }
+          }
+          className="pointer-events-none select-none absolute inset-x-0 top-[14%] sm:top-[18%] lg:top-[calc(15vh+min(16.7vh,165px))] flex items-center justify-center z-10 px-2 will-change-transform"
+        >
+          <motion.div
+            style={prefersReduced ? undefined : { x: wordMouseX, y: wordMouseY }}
+            initial={prefersReduced ? false : { opacity: 0, scale: 1.07 }}
+            animate={canShow ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.07 }}
+            transition={{ duration: prefersReduced ? 0 : 1.25, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full text-center will-change-transform"
+          >
+            <h1 className="font-oswald uppercase leading-[0.84] tracking-[0.06em] metallic-hero-word inline-block w-full m-0 text-[clamp(4.6rem,23vw,9.5rem)] sm:text-[clamp(6rem,20.5vw,13rem)] lg:text-[clamp(5.4rem,20.5vw,21rem)]">
+              ANKUJ
+            </h1>
+          </motion.div>
+        </motion.div>
+
+        {/* CENTER FOREGROUND LAYER (z-20): Scroll wrapper -> Mouse wrapper -> Static <img> (ZERO jitter/lag!) */}
+        <motion.div
+          style={prefersReduced ? undefined : { y: photoParallaxY }}
+          className="pointer-events-none relative lg:absolute lg:inset-x-0 lg:bottom-auto lg:top-[15vh] z-20 h-full lg:h-auto flex items-end justify-center will-change-transform"
+        >
+          <motion.div
+            style={prefersReduced ? undefined : { x: photoMouseX, y: photoMouseY }}
+            initial={prefersReduced ? false : { opacity: 0, y: 44, scale: 0.97 }}
+            animate={canShow ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 44, scale: 0.97 }}
+            transition={{ duration: prefersReduced ? 0 : 1.15, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full lg:h-auto flex items-end justify-center will-change-transform"
+          >
+            <img
+              src="/ankuj_cutout.webp"
+              alt="Ankuj Matre"
+              width={681}
+              height={1024}
+              draggable={false}
+              fetchPriority="high"
+              style={{
+                WebkitMaskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
+              }}
+              className="h-full lg:h-[85vh] lg:max-h-[840px] w-auto object-contain object-bottom select-none"
+            />
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* BOTTOM ROW (z-30): Cleanly flows below centerpiece on <lg; exact original desktop positioning on lg+ */}
+      <div className="relative z-30 w-full max-w-[1680px] mx-auto px-4 sm:px-10 lg:px-14 mt-0 lg:mt-auto pt-2 sm:pt-5 lg:pt-[235px] pb-5 sm:pb-6 lg:pb-4 flex flex-col sm:flex-row items-start justify-between gap-4 sm:gap-6">
         {/* Bottom-Left: Subtitle + Interactive Pill Buttons + Sleek Social Dock */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 26 }}
