@@ -150,20 +150,24 @@ export default function HeroSection({ revealReady = true }) {
             'radial-gradient(circle, rgba(45,212,191,0.16) 0%, rgba(45,212,191,0.06) 38%, rgba(10,15,31,0) 70%)',
         }}
       />
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : { scale: [1, 1.09, 1], opacity: [0.8, 1, 0.8] }
-        }
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-        className="pointer-events-none absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(45,212,191,0.12) 0%, rgba(45,212,191,0.04) 42%, rgba(10,15,31,0) 72%)',
-        }}
-      />
+        className="pointer-events-none absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px]"
+      >
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : { scale: [1, 1.09, 1], opacity: [0.8, 1, 0.8] }
+          }
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+          className="w-full h-full rounded-full will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(45,212,191,0.12) 0%, rgba(45,212,191,0.04) 42%, rgba(10,15,31,0) 72%)',
+          }}
+        />
+      </div>
 
       {/* Ambient Floating Micro-Particles */}
       {!prefersReduced && (

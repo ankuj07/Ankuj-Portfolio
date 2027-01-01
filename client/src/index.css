@@ -6,6 +6,7 @@
   html {
     scroll-behavior: smooth;
     background-color: #0A0F1F;
+    scrollbar-gutter: stable;
   }
 
   body {

@@ -40,13 +40,17 @@ export default function Navbar() {
   };
 
   useEffect(() => {
+    let rafId = null;
+    let ticking = false;
+
     const updateScrollState = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight = document.documentElement.scrollHeight;
       const winHeight = window.innerHeight;
       const maxScroll = Math.max(1, docHeight - winHeight);
+      const nextScrolled = scrollTop > 24;
 
-      setScrolled(scrollTop > 24);
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       rawProgress.set(Math.min(1, Math.max(0, scrollTop / maxScroll)));
 
       let currentActive = 'home';
@@ -69,12 +73,27 @@ export default function Navbar() {
       setActive((prev) => (prev === currentActive ? prev : currentActive));
     };
 
+    const scheduleUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      rafId = window.requestAnimationFrame(() => {
+        ticking = false;
+        rafId = null;
+        updateScrollState();
+      });
+    };
+
     updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    window.addEventListener('resize', updateScrollState, { passive: true });
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateScrollState);
-      window.removeEventListener('resize', updateScrollState);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      ticking = false;
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [rawProgress]);
 
