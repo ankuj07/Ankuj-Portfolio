@@ -101,7 +101,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => handleScrollTo('home')}
-            className="group flex items-center gap-2.5 cursor-pointer shrink-0"
+            className="group flex items-center gap-2.5 rounded-xl cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1F]"
           >
             <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2DD4BF]/25 via-[#0F172A] to-[#0A0F1F] border border-[#2DD4BF]/40 shadow-[0_0_16px_-4px_rgba(45,212,191,0.45)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
               <span className="font-oswald text-sm tracking-wider text-[#2DD4BF]">AM</span>
@@ -172,9 +172,10 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="lg:hidden w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="lg:hidden w-11 h-11 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0F1F]"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle Menu"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
             </button>
@@ -209,7 +210,7 @@ export default function Navbar() {
                     key={link.id}
                     type="button"
                     onClick={() => handleScrollTo(link.id)}
-                    className={`flex items-center justify-between text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                    className={`flex items-center justify-between text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-inset ${
                       isActive
                         ? 'bg-[#2DD4BF] text-[#0A0F1F] font-semibold shadow-[0_6px_18px_-6px_rgba(45,212,191,0.55)]'
                         : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
@@ -226,7 +227,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => handleScrollTo('contact')}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2DD4BF]/[0.14] hover:bg-[#2DD4BF] border border-[#2DD4BF]/45 text-[#2DD4BF] hover:text-[#0A0F1F] text-sm font-bold tracking-wide transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2DD4BF]/[0.14] hover:bg-[#2DD4BF] border border-[#2DD4BF]/45 text-[#2DD4BF] hover:text-[#0A0F1F] text-sm font-bold tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-inset"
                 >
                   <span>Let&apos;s Talk</span>
                   <FiArrowUpRight size={15} />

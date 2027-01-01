@@ -195,22 +195,30 @@ export default function SkillsSnakeStage({
       const cx = mobile
         ? w * 0.5
         : compactDesktop
-          ? Math.max(w * 0.695, w - 285)
+          ? Math.max(w * 0.675, w - 310)
           : Math.max(w * 0.655, w - 375);
       const cy = mobile ? h * 0.69 : h * 0.50;
 
       const innerRx = mobile
         ? Math.min(68, w * 0.20)
         : compactDesktop
-          ? Math.min(112, w * 0.12)
+          ? Math.min(142, w * 0.162)
           : Math.min(138, w * 0.122);
-      const innerRy = mobile ? Math.min(54, h * 0.092) : Math.min(104, h * 0.178);
+      const innerRy = mobile
+        ? Math.min(54, h * 0.092)
+        : compactDesktop
+          ? Math.min(118, h * 0.205)
+          : Math.min(104, h * 0.178);
       const outerRx = mobile
         ? Math.min(114, w * 0.335)
         : compactDesktop
-          ? Math.min(205, (w - cx) * 0.78, w * 0.225)
+          ? Math.min(248, (w - cx) * 0.85, w * 0.275)
           : Math.min(276, (w - cx) * 0.80, w * 0.245);
-      const outerRy = mobile ? Math.min(110, h * 0.185) : Math.min(212, h * 0.365);
+      const outerRy = mobile
+        ? Math.min(110, h * 0.185)
+        : compactDesktop
+          ? Math.min(226, h * 0.39)
+          : Math.min(212, h * 0.365);
 
       // Character placement (independent transparent cutout 640x933 -> aspect 0.686)
       const avH = mobile ? 216 : compactDesktop ? Math.min(h * 0.72, 420) : Math.min(h * 0.86, 495);

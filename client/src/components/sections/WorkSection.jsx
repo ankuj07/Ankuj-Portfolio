@@ -564,11 +564,11 @@ export default function WorkSection() {
                   className="w-[270px] sm:w-[320px] lg:w-[360px] h-auto object-contain select-none pointer-events-none"
                 />
 
-                {/* Subtle Floating Glass Pill near character's left arm */}
+                {/* Subtle Floating Glass Pill positioned above back graphic so BUILD. BREAK. REPEAT. stays fully visible */}
                 <motion.div
                   animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
                   transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                  className="absolute top-[30%] -left-3 sm:-left-10 lg:-left-16 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#091124]/85 backdrop-blur-xl border border-[#2DD4BF]/35 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_22px_-8px_rgba(45,212,191,0.45)] whitespace-nowrap"
+                  className="absolute top-[13%] left-0 sm:-left-6 lg:-left-12 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#091124]/85 backdrop-blur-xl border border-[#2DD4BF]/35 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_22px_-8px_rgba(45,212,191,0.45)] whitespace-nowrap"
                 >
                   <span className="relative flex h-2 w-2 shrink-0">
                     {!prefersReduced && (
