@@ -290,7 +290,7 @@ export default function AboutSection() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[calc(100vh-70px)] lg:min-h-[calc(100vh-76px)] [@media(min-height:820px)]:lg:min-h-[calc(100vh-70px)] pt-12 pb-10 lg:pt-7 lg:pb-6 [@media(min-height:820px)]:lg:pt-14 [@media(min-height:820px)]:lg:pb-12 flex flex-col justify-between overflow-hidden"
+      className="relative w-full lg:min-h-[calc(100vh-76px)] [@media(min-height:820px)]:lg:min-h-[calc(100vh-70px)] pt-12 pb-10 lg:pt-7 lg:pb-6 [@media(min-height:820px)]:lg:pt-14 [@media(min-height:820px)]:lg:pb-12 flex flex-col lg:justify-between overflow-hidden"
       style={{
         background:
           'linear-gradient(180deg, #040914 0%, #020612 36%, #01040B 72%, #051126 92%, #071934 100%)',

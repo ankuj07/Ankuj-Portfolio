@@ -106,7 +106,7 @@ export default function HeroSection({ revealReady = true }) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-screen bg-[#0A0F1F] overflow-x-clip flex flex-col lg:justify-between"
+      className="relative w-full lg:min-h-screen bg-[#0A0F1F] overflow-x-clip flex flex-col lg:justify-between"
     >
       {/* Faint Architectural Blueprint Grid Texture */}
       <div
